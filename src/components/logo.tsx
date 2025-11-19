@@ -6,7 +6,7 @@ export default function Logo() {
     <Link href="/" className="flex items-center gap-2" prefetch={false}>
       <Leaf className="h-7 w-7 text-primary" />
       <span className="text-2xl font-bold tracking-tight text-foreground font-headline">
-        MoodWell
+      MindTrack
       </span>
     </Link>
   );
