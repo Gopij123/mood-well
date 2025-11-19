@@ -161,8 +161,7 @@ export default function SignupPage() {
         </div>
 
         <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isGoogleLoading || isLoading}>
-            {isGoogleLoading ? <Loader2 className="animate-spin" /> : <GoogleIcon className="mr-2" />}
-            Continue with Google
+            {isGoogleLoading ? <Loader2 className="animate-spin" /> : <><GoogleIcon className="mr-2" />Continue with Google</>}
         </Button>
 
         <div className="mt-4 text-center text-sm">
