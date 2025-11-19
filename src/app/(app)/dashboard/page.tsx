@@ -50,8 +50,10 @@ export default function DashboardPage() {
   };
 
   useEffect(() => {
-    fetchTodaysMood();
-    fetchAllMoods();
+    if (user) {
+        fetchTodaysMood();
+        fetchAllMoods();
+    }
   }, [user]);
 
   const fetchQuote = async (mood: MoodEntry['mood']) => {

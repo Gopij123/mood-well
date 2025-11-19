@@ -14,7 +14,6 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { signIn, signInWithGoogle } from '@/lib/firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
-import { Separator } from '@/components/ui/separator';
 
 const formSchema = z.object({
   email: z.string().email({ message: 'Please enter a valid email.' }),
@@ -113,8 +112,7 @@ export default function LoginPage() {
       <CardContent>
       <div className="space-y-4">
           <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isGoogleLoading || isLoading}>
-            {isGoogleLoading ? <Loader2 className="animate-spin" /> : <GoogleIcon className="mr-2" />}
-            Sign in with Google
+            {isGoogleLoading ? <Loader2 className="animate-spin" /> : <><GoogleIcon className="mr-2" /> Sign in with Google</>}
           </Button>
 
           <div className="relative">
