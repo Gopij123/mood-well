@@ -9,9 +9,8 @@ import {
   doc,
   updateDoc,
   deleteDoc,
-  startOfDay,
-  endOfDay,
 } from 'firebase/firestore';
+import { startOfDay, endOfDay } from 'date-fns';
 import { db } from './config';
 import type { MoodEntry, Mood } from '@/lib/definitions';
 
