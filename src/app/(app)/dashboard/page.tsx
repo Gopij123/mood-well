@@ -12,7 +12,7 @@ import { MOOD_MAP } from '@/lib/constants';
 import { Loader2, Quote } from 'lucide-react';
 import WeeklyMoodChart from '@/components/charts/weekly-mood-chart';
 import MoodCounts from '@/components/charts/mood-counts';
-import { subDays, startOfWeek, endOfWeek } from 'date-fns';
+import { startOfWeek, endOfWeek } from 'date-fns';
 
 export default function DashboardPage() {
   const { user } = useAuth();
@@ -23,6 +23,13 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
   const [submitLoading, setSubmitLoading] = useState(false);
   const [quoteLoading, setQuoteLoading] = useState(false);
+
+  useEffect(() => {
+    if (user) {
+        fetchTodaysMood();
+        fetchAllMoods();
+    }
+  }, [user]);
 
   const fetchTodaysMood = async () => {
     if (!user) return;
@@ -48,13 +55,6 @@ export default function DashboardPage() {
         toast({ variant: 'destructive', title: 'Error fetching mood history.' });
     }
   };
-
-  useEffect(() => {
-    if (user) {
-        fetchTodaysMood();
-        fetchAllMoods();
-    }
-  }, [user]);
 
   const fetchQuote = async (mood: MoodEntry['mood']) => {
     setQuoteLoading(true);
@@ -102,6 +102,10 @@ export default function DashboardPage() {
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
       </div>
     );
+  }
+
+  if (!user) {
+    return null;
   }
 
   return (
